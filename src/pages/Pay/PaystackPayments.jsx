@@ -334,7 +334,7 @@ export default function PaystackPayments() {
             handleUpgrade();
           });
         },
-        (err) => {
+        async (err) => {
           setPaying(false);
           setStep(0);
           const errorMsg = err?.timeout
@@ -346,6 +346,11 @@ export default function PaystackPayments() {
             type: 'error',
             message: errorMsg,
           });
+
+          if (pollRef.current) {
+            await pollRef.current.cancel();
+          }
+
           Swal.fire({
             title: "Payment Failed",
             text: errorMsg,
